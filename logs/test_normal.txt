@@ -1,0 +1,79 @@
+=== RAW SERIAL LOG — command: test normal (WorkUnits=5) ===
+=== Three automated 4-bay -> FULL runs captured from our own Wokwi runs (115200 baud). ===
+
+RUN 1
+=== Starting Part 2 Automated NORMAL Test (4 bays -> FULL) ===
+[JOB #1] Bay 1 -> OCCUPIED | Occ=1/4 | StartDelay=0.070 ms | WorkUnits=5
+[MONITOR T=3716.1 ms] Mode=NORMAL(u=5) | AVAILABLE (1/4) | Jobs=0 Crit=0 Miss=0 MaxResp=0.00ms | Q=0 | Heap=274188B
+[JOB #2] Bay 2 -> OCCUPIED | Occ=2/4 | StartDelay=0.069 ms | WorkUnits=5
+[JOB #3] Bay 3 -> OCCUPIED | Occ=3/4 | StartDelay=0.069 ms | WorkUnits=5
+[JOB #4] Bay 4 -> OCCUPIED | Occ=4/4 | StartDelay=0.069 ms | WorkUnits=5
+[DISPLAY T=3833.184 ms] Status: AVAILABLE (Occupied: 1, Available: 3) [Bays: 1 . . .]
+[TIMING Job #1] Rel=3709.748 ms | Start=3709.818 ms | Fin=3833.908 ms | StartDelay=0.070 ms | Resp=124.160 ms | Deadline=200.0 ms | OK
+[DISPLAY T=3947.866 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[TIMING Job #4 CRITICAL:FULL] Rel=3809.747 ms | Start=3809.816 ms | Fin=3948.545 ms | StartDelay=0.069 ms | Resp=138.798 ms | Deadline=200.0 ms | MET
+[DISPLAY T=4709.837 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[MONITOR T=4710.7 ms] Mode=NORMAL(u=5) | FULL (4/4) | Jobs=2 Crit=1 Miss=0 MaxResp=138.80ms | Q=0 | Heap=274188B
+[DISPLAY T=5709.837 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[MONITOR T=5710.7 ms] Mode=NORMAL(u=5) | FULL (4/4) | Jobs=2 Crit=1 Miss=0 MaxResp=138.80ms | Q=0 | Heap=274188B
+
+--- Timing Verification Summary (NORMAL, WorkUnits=5) ---
+  Jobs Observed          : 2
+  Critical (FULL) Jobs   : 1
+  Deadline Misses (>200ms): 0
+  Max Response Time      : 138.798 ms
+  Last Start Delay       : 0.069 ms
+  Last Response Time     : 138.798 ms
+-----------------------------------------------------------
+
+
+RUN 2
+=== Starting Part 2 Automated NORMAL Test (4 bays -> FULL) ===
+[JOB #13] Bay 1 -> OCCUPIED | Occ=1/4 | StartDelay=0.070 ms | WorkUnits=5
+[JOB #14] Bay 2 -> OCCUPIED | Occ=2/4 | StartDelay=0.070 ms | WorkUnits=5
+[JOB #15] Bay 3 -> OCCUPIED | Occ=3/4 | StartDelay=0.069 ms | WorkUnits=5
+[JOB #16] Bay 4 -> OCCUPIED | Occ=4/4 | StartDelay=0.069 ms | WorkUnits=5
+[DISPLAY T=122977.540 ms] Status: AVAILABLE (Occupied: 1, Available: 3) [Bays: 1 . . .]
+[TIMING Job #13] Rel=122829.745 ms | Start=122829.815 ms | Fin=122978.308 ms | StartDelay=0.070 ms | Resp=148.563 ms | Deadline=200.0 ms | OK
+[DISPLAY T=123092.573 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[TIMING Job #16 CRITICAL:FULL] Rel=122929.779 ms | Start=122929.848 ms | Fin=123093.342 ms | StartDelay=0.069 ms | Resp=163.563 ms | Deadline=200.0 ms | MET
+[DISPLAY T=123709.837 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[MONITOR T=123710.7 ms] Mode=NORMAL(u=5) | FULL (4/4) | Jobs=2 Crit=1 Miss=0 MaxResp=163.56ms | Q=0 | Heap=273988B
+[DISPLAY T=124709.837 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[MONITOR T=124710.7 ms] Mode=NORMAL(u=5) | FULL (4/4) | Jobs=2 Crit=1 Miss=0 MaxResp=163.56ms | Q=0 | Heap=273988B
+
+--- Timing Verification Summary (NORMAL, WorkUnits=5) ---
+  Jobs Observed          : 2
+  Critical (FULL) Jobs   : 1
+  Deadline Misses (>200ms): 0
+  Max Response Time      : 163.563 ms
+  Last Start Delay       : 0.069 ms
+  Last Response Time     : 163.563 ms
+-----------------------------------------------------------
+
+
+RUN 3
+=== Starting Part 2 Automated NORMAL Test (4 bays -> FULL) ===
+[JOB #9] Bay 1 -> OCCUPIED | Occ=1/4 | StartDelay=0.070 ms | WorkUnits=5
+[JOB #10] Bay 2 -> OCCUPIED | Occ=2/4 | StartDelay=0.070 ms | WorkUnits=5
+[JOB #11] Bay 3 -> OCCUPIED | Occ=3/4 | StartDelay=0.069 ms | WorkUnits=5
+[JOB #12] Bay 4 -> OCCUPIED | Occ=4/4 | StartDelay=0.069 ms | WorkUnits=5
+[DISPLAY T=31633.266 ms] Status: AVAILABLE (Occupied: 1, Available: 3) [Bays: 1 . . .]
+[TIMING Job #9] Rel=31509.748 ms | Start=31509.818 ms | Fin=31634.006 ms | StartDelay=0.070 ms | Resp=124.258 ms | Deadline=200.0 ms | OK
+[MONITOR T=31711.0 ms] Mode=NORMAL(u=5) | FULL (4/4) | Jobs=1 Crit=0 Miss=0 MaxResp=124.26ms | Q=0 | Heap=274188B
+[DISPLAY T=31748.098 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[TIMING Job #12 CRITICAL:FULL] Rel=31609.747 ms | Start=31609.816 ms | Fin=31748.838 ms | StartDelay=0.069 ms | Resp=139.091 ms | Deadline=200.0 ms | MET
+[DISPLAY T=31762.716 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[DISPLAY T=32709.837 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[MONITOR T=32710.7 ms] Mode=NORMAL(u=5) | FULL (4/4) | Jobs=2 Crit=1 Miss=0 MaxResp=139.09ms | Q=0 | Heap=274188B
+[DISPLAY T=33709.837 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[MONITOR T=33710.7 ms] Mode=NORMAL(u=5) | FULL (4/4) | Jobs=2 Crit=1 Miss=0 MaxResp=139.09ms | Q=0 | Heap=274188B
+
+--- Timing Verification Summary (NORMAL, WorkUnits=5) ---
+  Jobs Observed          : 2
+  Critical (FULL) Jobs   : 1
+  Deadline Misses (>200ms): 0
+  Max Response Time      : 139.091 ms
+  Last Start Delay       : 0.069 ms
+  Last Response Time     : 139.091 ms
+-----------------------------------------------------------

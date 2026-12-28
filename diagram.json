@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "author": "Smart Parking Control Group",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-c3-devkitm-1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -180,
+      "left": -40,
+      "attrs": { "pins": "i2c", "i2cAddress": "0x27" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -40,
+      "left": -180,
+      "attrs": { "color": "green", "label": "Bay 1 (GPIO4)" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 40,
+      "left": -180,
+      "attrs": { "color": "blue", "label": "Bay 2 (GPIO5)" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn3",
+      "top": 120,
+      "left": -180,
+      "attrs": { "color": "yellow", "label": "Bay 3 (GPIO6)" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn4",
+      "top": 200,
+      "left": -180,
+      "attrs": { "color": "red", "label": "Bay 4 (GPIO7)" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -44,
+      "left": -260,
+      "attrs": { "color": "green", "label": "Bay 1 LED" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 36,
+      "left": -260,
+      "attrs": { "color": "blue", "label": "Bay 2 LED" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": 116,
+      "left": -260,
+      "attrs": { "color": "yellow", "label": "Bay 3 LED" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led4",
+      "top": 196,
+      "left": -260,
+      "attrs": { "color": "red", "label": "Bay 4 LED" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "lcd1:VCC", "esp:5V.1", "red", [ "h-40", "v250" ] ],
+    [ "lcd1:GND", "esp:GND.1", "black", [ "h-50", "v130" ] ],
+    [ "lcd1:SDA", "esp:8", "cyan", [ "h0" ] ],
+    [ "lcd1:SCL", "esp:9", "purple", [ "h0" ] ],
+    [ "btn1:1.r", "esp:4", "green", [ "h40", "v60" ] ],
+    [ "btn1:2.r", "esp:GND.1", "black", [ "h20", "v180" ] ],
+    [ "btn2:1.r", "esp:5", "blue", [ "h50", "v0" ] ],
+    [ "btn2:2.r", "esp:GND.1", "black", [ "h20", "v100" ] ],
+    [ "btn3:1.r", "esp:6", "gold", [ "h50", "v-60" ] ],
+    [ "btn3:2.r", "esp:GND.1", "black", [ "h20", "v20" ] ],
+    [ "btn4:1.r", "esp:7", "red", [ "h60", "v-120" ] ],
+    [ "btn4:2.r", "esp:GND.1", "black", [ "h20", "v-60" ] ],
+    [ "led1:A", "esp:0", "green", [ "v140", "h240" ] ],
+    [ "led1:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "led2:A", "esp:1", "blue", [ "v80", "h240" ] ],
+    [ "led2:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "led3:A", "esp:3", "gold", [ "v-60", "h240" ] ],
+    [ "led3:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "led4:A", "esp:10", "red", [ "v-60", "h240" ] ],
+    [ "led4:C", "esp:GND.1", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

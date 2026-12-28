@@ -1,0 +1,30 @@
+=== RAW SERIAL LOG — command: preempt ===
+=== Captured from our own Wokwi run (115200 baud). Pri-4 SensorTask preempts a ~45 ms Pri-1 MonitorTask CPU loop. ===
+
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x1 (POWERON),boot:0xc (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd6100,len:0x420
+load:0x403ce000,len:0x90c
+load:0x403d0000,len:0x2370
+entry 0x403ce000
+[CAL] CPU workload calibrated: 2207 iters/ms (100k iters took 45.30 ms)
+
+==================== SMART PARKING CONTROL (ESP32-C3) ====================
+Hardware: 4 Push Buttons on GPIO 4, 5, 6, 7 (Press to toggle Bay 1-4)
+Tasks   : SensorTask(Pri 4,20ms) | ParkingTask(Pri 3,Queue) |
+          DisplayTask(Pri 2,50ms)| MonitorTask(Pri 1,1000ms)
+==========================================================================
+
+[MONITOR T=10710.7 ms] Mode=NORMAL(u=5) | AVAILABLE (0/4) | Jobs=0 Crit=0 Miss=0 MaxResp=0.00ms | Q=0 | Heap=274452B
+[PREEMPT-DEMO] Scheduled on next MonitorTask (Pri 1) 1000 ms tick...
+[DISPLAY T=11709.835 ms] Status: AVAILABLE (Occupied: 0, Available: 4) [Bays: . . . .]
+
+[PREEMPT-DEMO] MonitorTask (Pri 1) START CPU work at 11710.714 ms (no vTaskDelay)
+[PREEMPT-DEMO] SensorTask (Pri 4) PREEMPTED MonitorTask (Pri 1) | start=11729.714 ms | finish=11730.717 ms
+[PREEMPT-DEMO] MonitorTask (Pri 1) RESUMED and FINISHED at 11770.280 ms
+[PREEMPT-DEMO] VERIFIED: MonStart(11710.714) < SenStart(11729.714) < SenFin(11730.717) < MonFin(11770.280)
+
+[MONITOR T=11783.9 ms] Mode=NORMAL(u=5) | AVAILABLE (0/4) | Jobs=0 Crit=0 Miss=0 MaxResp=0.00ms | Q=0 | Heap=274188B

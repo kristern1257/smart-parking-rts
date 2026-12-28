@@ -1,0 +1,87 @@
+=== RAW SERIAL LOG — command: test stress (WorkUnits=220) ===
+=== Three automated 4-bay -> FULL runs captured from our own Wokwi runs (115200 baud). ===
+
+RUN 1
+=== Starting Part 2 Automated STRESS Test (4 bays -> FULL) ===
+[JOB #1] Bay 1 -> OCCUPIED | Occ=1/4 | StartDelay=0.070 ms | WorkUnits=220
+[JOB #2] Bay 2 -> OCCUPIED | Occ=2/4 | StartDelay=0.069 ms | WorkUnits=220
+[MONITOR T=17891.6 ms] Mode=STRESS(u=220) | AVAILABLE (2/4) | Jobs=0 Crit=0 Miss=0 MaxResp=0.00ms | Q=0 | Heap=274188B
+[JOB #3] Bay 3 -> OCCUPIED | Occ=3/4 | StartDelay=0.103 ms | WorkUnits=220
+[JOB #4] Bay 4 -> OCCUPIED | Occ=4/4 | StartDelay=0.070 ms | WorkUnits=220
+[DISPLAY T=18416.266 ms] Status: AVAILABLE (Occupied: 1, Available: 3) [Bays: 1 . . .]
+[TIMING Job #1] Rel=17429.745 ms | Start=17429.815 ms | Fin=18417.010 ms | StartDelay=0.070 ms | Resp=987.265 ms | Deadline=200.0 ms | OVER 200ms
+[DISPLAY T=18531.147 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[TIMING Job #4 CRITICAL:FULL] Rel=18149.745 ms | Start=18149.815 ms | Fin=18531.898 ms | StartDelay=0.070 ms | Resp=382.153 ms | Deadline=200.0 ms | DEADLINE MISS
+[DISPLAY T=18545.783 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[DISPLAY T=18709.837 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[MONITOR T=18710.7 ms] Mode=STRESS(u=220) | FULL (4/4) | Jobs=2 Crit=1 Miss=1 MaxResp=987.26ms | Q=0 | Heap=274188B
+[DISPLAY T=19709.837 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[MONITOR T=19710.7 ms] Mode=STRESS(u=220) | FULL (4/4) | Jobs=2 Crit=1 Miss=1 MaxResp=987.26ms | Q=0 | Heap=273988B
+[DISPLAY T=20709.837 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[MONITOR T=20710.7 ms] Mode=STRESS(u=220) | FULL (4/4) | Jobs=2 Crit=1 Miss=1 MaxResp=987.26ms | Q=0 | Heap=273988B
+
+--- Timing Verification Summary (STRESS, WorkUnits=220) ---
+  Jobs Observed          : 2
+  Critical (FULL) Jobs   : 1
+  Deadline Misses (>200ms): 1
+  Max Response Time      : 987.265 ms
+  Last Start Delay       : 0.070 ms
+  Last Response Time     : 382.153 ms
+-----------------------------------------------------------
+
+
+RUN 2
+=== Starting Part 2 Automated STRESS Test (4 bays -> FULL) ===
+[JOB #13] Bay 1 -> OCCUPIED | Occ=1/4 | StartDelay=0.070 ms | WorkUnits=220
+[MONITOR T=47731.7 ms] Mode=STRESS(u=220) | AVAILABLE (1/4) | Jobs=0 Crit=0 Miss=0 MaxResp=0.00ms | Q=0 | Heap=274188B
+[JOB #14] Bay 2 -> OCCUPIED | Occ=2/4 | StartDelay=0.070 ms | WorkUnits=220
+[JOB #15] Bay 3 -> OCCUPIED | Occ=3/4 | StartDelay=0.069 ms | WorkUnits=220
+[JOB #16] Bay 4 -> OCCUPIED | Occ=4/4 | StartDelay=0.070 ms | WorkUnits=220
+[DISPLAY T=48496.266 ms] Status: AVAILABLE (Occupied: 1, Available: 3) [Bays: 1 . . .]
+[TIMING Job #13] Rel=47509.748 ms | Start=47509.818 ms | Fin=48497.019 ms | StartDelay=0.070 ms | Resp=987.271 ms | Deadline=200.0 ms | OVER 200ms
+[DISPLAY T=48611.147 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[TIMING Job #16 CRITICAL:FULL] Rel=48229.745 ms | Start=48229.815 ms | Fin=48611.886 ms | StartDelay=0.070 ms | Resp=382.141 ms | Deadline=200.0 ms | DEADLINE MISS
+[DISPLAY T=48625.648 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[DISPLAY T=48709.837 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[MONITOR T=48710.7 ms] Mode=STRESS(u=220) | FULL (4/4) | Jobs=2 Crit=1 Miss=1 MaxResp=987.27ms | Q=0 | Heap=274188B
+[DISPLAY T=49709.837 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[MONITOR T=49710.7 ms] Mode=STRESS(u=220) | FULL (4/4) | Jobs=2 Crit=1 Miss=1 MaxResp=987.27ms | Q=0 | Heap=273988B
+[DISPLAY T=50709.837 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[MONITOR T=50710.7 ms] Mode=STRESS(u=220) | FULL (4/4) | Jobs=2 Crit=1 Miss=1 MaxResp=987.27ms | Q=0 | Heap=273988B
+
+--- Timing Verification Summary (STRESS, WorkUnits=220) ---
+  Jobs Observed          : 2
+  Critical (FULL) Jobs   : 1
+  Deadline Misses (>200ms): 1
+  Max Response Time      : 987.271 ms
+  Last Start Delay       : 0.070 ms
+  Last Response Time     : 382.141 ms
+-----------------------------------------------------------
+
+
+RUN 3
+=== Starting Part 2 Automated STRESS Test (4 bays -> FULL) ===
+[JOB #17] Bay 1 -> OCCUPIED | Occ=1/4 | StartDelay=0.070 ms | WorkUnits=220
+[MONITOR T=57871.7 ms] Mode=STRESS(u=220) | AVAILABLE (1/4) | Jobs=0 Crit=0 Miss=0 MaxResp=0.00ms | Q=0 | Heap=274188B
+[JOB #18] Bay 2 -> OCCUPIED | Occ=2/4 | StartDelay=0.070 ms | WorkUnits=220
+[JOB #19] Bay 3 -> OCCUPIED | Occ=3/4 | StartDelay=0.069 ms | WorkUnits=220
+[JOB #20] Bay 4 -> OCCUPIED | Occ=4/4 | StartDelay=0.070 ms | WorkUnits=220
+[DISPLAY T=58636.266 ms] Status: AVAILABLE (Occupied: 1, Available: 3) [Bays: 1 . . .]
+[TIMING Job #17] Rel=57649.745 ms | Start=57649.815 ms | Fin=58637.008 ms | StartDelay=0.070 ms | Resp=987.263 ms | Deadline=200.0 ms | OVER 200ms
+[MONITOR T=58711.0 ms] Mode=STRESS(u=220) | FULL (4/4) | Jobs=1 Crit=0 Miss=0 MaxResp=987.26ms | Q=0 | Heap=274188B
+[DISPLAY T=58751.147 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[TIMING Job #20 CRITICAL:FULL] Rel=58369.745 ms | Start=58369.815 ms | Fin=58751.898 ms | StartDelay=0.070 ms | Resp=382.153 ms | Deadline=200.0 ms | DEADLINE MISS
+[DISPLAY T=58767.280 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[DISPLAY T=59709.837 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[MONITOR T=59710.7 ms] Mode=STRESS(u=220) | FULL (4/4) | Jobs=2 Crit=1 Miss=1 MaxResp=987.26ms | Q=0 | Heap=274188B
+[DISPLAY T=60709.837 ms] Status: FULL (Occupied: 4, Available: 0) [Bays: 1 2 3 4]
+[MONITOR T=60710.7 ms] Mode=STRESS(u=220) | FULL (4/4) | Jobs=2 Crit=1 Miss=1 MaxResp=987.26ms | Q=0 | Heap=273988B
+
+--- Timing Verification Summary (STRESS, WorkUnits=220) ---
+  Jobs Observed          : 2
+  Critical (FULL) Jobs   : 1
+  Deadline Misses (>200ms): 1
+  Max Response Time      : 987.263 ms
+  Last Start Delay       : 0.070 ms
+  Last Response Time     : 382.153 ms
+-----------------------------------------------------------
