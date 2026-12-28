@@ -91,5 +91,4 @@ smart-parking-rts/
 
 ## Submitted version
 
-Commit hash of the submitted version: `__________________________`
-(run `git rev-parse HEAD` after the final commit and paste it here **and** into the report's Reproducibility line and AI-use table). Do not push further code changes after recording this hash.
+Commit hash of the submitted version: 132b12a376db7f76ec9fa79e288577c611dbd8d3
