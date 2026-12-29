@@ -135,7 +135,7 @@ static void CommLinkTask(void* pvParameters) {
         // Non-preemptive transmission: once started, transmit for fixed 10 ms
         msg.txStartTimeUs = esp_timer_get_time();
         waitUntilUs(msg.txStartTimeUs + ((int64_t)COMM_TX_DELAY_MS * 1000LL));
-        msg.rxCompleteTimeUs = esp_timer_get_time();
+
         xQueueSend(g_commRxQueue, &msg, portMAX_DELAY);
         delivered++;
       }
@@ -152,7 +152,7 @@ static void CommReceiverTask(void* pvParameters) {
 
   while (count < COMM_WORKLOAD_COUNT) {
     if (xQueueReceive(g_commRxQueue, &msg, pdMS_TO_TICKS(500)) == pdTRUE) {
-
+      msg.rxCompleteTimeUs = esp_timer_get_time();
       double respMs = (msg.rxCompleteTimeUs - msg.genTimeUs) / 1000.0;
       bool urgentMiss = (msg.type == COMM_URGENT && respMs > COMM_URGENT_DEADLINE_MS);
 
