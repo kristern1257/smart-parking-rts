@@ -1,0 +1,127 @@
+=== RAW SERIAL LOG — Part 3 communication experiment (comm compare, 3 runs) ===
+=== Captured by Chean Shie Zhen (23005032, GitHub: ThanklfulDream) from my own Wokwi run. RxDone = receiver-side completion timestamp (rxCompleteTimeUs). ===
+=== SEPARATE EXPERIMENT, NOT THE SUBMITTED VERSION. Submitted results are in comm_compare.txt. ===
+=== Only change: waitUntilUs() in comm_experiment.cpp, line 37, threshold 2000 -> 1000 us, so CommSenderTask sleeps and the link can start at about 0 ms. ===
+=== Periodic [DISPLAY] and [MONITOR] status lines between runs were removed. No results were changed. ===
+
+RUN 1
+====================================================================
+Part 3 Communication Experiment | Policy: FIFO | TxDelay=10ms | UrgentDeadline=20.0ms
+Workload: Msg1=ROUTINE@0ms, Msg2=ROUTINE@2ms, Msg3=URGENT@4ms
+====================================================================
+[COMM-GEN ] Msg #1 (ROUTINE) generated at +0.004 ms
+[COMM-GEN ] Msg #2 (ROUTINE) generated at +2.009 ms
+[COMM-GEN ] Msg #3 (URGENT) generated at +4.009 ms
+[COMM-RX  ] Msg #1 (ROUTINE) | Gen=+0.004 ms | TxStart=+0.110 ms | RxDone=+10.222 ms | E2E=10.218 ms
+[COMM-RX  ] Msg #2 (ROUTINE) | Gen=+2.009 ms | TxStart=+10.165 ms | RxDone=+20.275 ms | E2E=18.266 ms
+[COMM-RX  ] Msg #3 (URGENT) | Gen=+4.009 ms | TxStart=+20.218 ms | RxDone=+30.289 ms | E2E=26.280 ms [URGENT DEADLINE MISS >20ms]
+--- FIFO Summary ---
+  Generation Order : #1 (ROUTINE), #2 (ROUTINE), #3 (URGENT)
+  Delivery Order   : #1 (ROUTINE) -> #2 (ROUTINE) -> #3 (URGENT)
+  Urgent Misses    : 1
+--------------------------------------------------------------------
+
+====================================================================
+Part 3 Communication Experiment | Policy: URGENT-FIRST | TxDelay=10ms | UrgentDeadline=20.0ms
+Workload: Msg1=ROUTINE@0ms, Msg2=ROUTINE@2ms, Msg3=URGENT@4ms
+====================================================================
+[COMM-GEN ] Msg #1 (ROUTINE) generated at +0.004 ms
+[COMM-GEN ] Msg #2 (ROUTINE) generated at +2.009 ms
+[COMM-GEN ] Msg #3 (URGENT) generated at +4.009 ms
+[COMM-RX  ] Msg #1 (ROUTINE) | Gen=+0.004 ms | TxStart=+0.111 ms | RxDone=+10.222 ms | E2E=10.218 ms
+[COMM-RX  ] Msg #3 (URGENT) | Gen=+4.009 ms | TxStart=+10.165 ms | RxDone=+20.367 ms | E2E=16.358 ms [URGENT MET <=20ms]
+[COMM-RX  ] Msg #2 (ROUTINE) | Gen=+2.009 ms | TxStart=+20.218 ms | RxDone=+30.289 ms | E2E=28.280 ms
+--- URGENT-FIRST Summary ---
+  Generation Order : #1 (ROUTINE), #2 (ROUTINE), #3 (URGENT)
+  Delivery Order   : #1 (ROUTINE) -> #3 (URGENT) -> #2 (ROUTINE)
+  Urgent Misses    : 0
+--------------------------------------------------------------------
+
+==================== FIFO vs URGENT-FIRST COMPARISON ====================
+Policy        | Delivery Order | Urgent E2E (ms) | Urgent Deadline Misses
+--------------+----------------+-----------------+-----------------------
+FIFO          | #1 -> #2 -> #3 |          26.280 | 1
+URGENT-FIRST  | #1 -> #3 -> #2 |          16.358 | 0
+=========================================================================
+
+
+RUN 2
+====================================================================
+Part 3 Communication Experiment | Policy: FIFO | TxDelay=10ms | UrgentDeadline=20.0ms
+Workload: Msg1=ROUTINE@0ms, Msg2=ROUTINE@2ms, Msg3=URGENT@4ms
+====================================================================
+[COMM-GEN ] Msg #1 (ROUTINE) generated at +0.003 ms
+[COMM-GEN ] Msg #2 (ROUTINE) generated at +2.009 ms
+[COMM-GEN ] Msg #3 (URGENT) generated at +4.009 ms
+[COMM-RX  ] Msg #1 (ROUTINE) | Gen=+0.003 ms | TxStart=+0.110 ms | RxDone=+10.222 ms | E2E=10.219 ms
+[COMM-RX  ] Msg #2 (ROUTINE) | Gen=+2.009 ms | TxStart=+10.165 ms | RxDone=+20.275 ms | E2E=18.266 ms
+[COMM-RX  ] Msg #3 (URGENT) | Gen=+4.009 ms | TxStart=+20.218 ms | RxDone=+30.289 ms | E2E=26.280 ms [URGENT DEADLINE MISS >20ms]
+--- FIFO Summary ---
+  Generation Order : #1 (ROUTINE), #2 (ROUTINE), #3 (URGENT)
+  Delivery Order   : #1 (ROUTINE) -> #2 (ROUTINE) -> #3 (URGENT)
+  Urgent Misses    : 1
+--------------------------------------------------------------------
+
+====================================================================
+Part 3 Communication Experiment | Policy: URGENT-FIRST | TxDelay=10ms | UrgentDeadline=20.0ms
+Workload: Msg1=ROUTINE@0ms, Msg2=ROUTINE@2ms, Msg3=URGENT@4ms
+====================================================================
+[COMM-GEN ] Msg #1 (ROUTINE) generated at +0.004 ms
+[COMM-GEN ] Msg #2 (ROUTINE) generated at +2.007 ms
+[COMM-GEN ] Msg #3 (URGENT) generated at +4.007 ms
+[COMM-RX  ] Msg #1 (ROUTINE) | Gen=+0.004 ms | TxStart=+0.111 ms | RxDone=+10.220 ms | E2E=10.216 ms
+[COMM-RX  ] Msg #3 (URGENT) | Gen=+4.007 ms | TxStart=+10.163 ms | RxDone=+20.365 ms | E2E=16.358 ms [URGENT MET <=20ms]
+[COMM-RX  ] Msg #2 (ROUTINE) | Gen=+2.007 ms | TxStart=+20.216 ms | RxDone=+30.287 ms | E2E=28.280 ms
+--- URGENT-FIRST Summary ---
+  Generation Order : #1 (ROUTINE), #2 (ROUTINE), #3 (URGENT)
+  Delivery Order   : #1 (ROUTINE) -> #3 (URGENT) -> #2 (ROUTINE)
+  Urgent Misses    : 0
+--------------------------------------------------------------------
+
+==================== FIFO vs URGENT-FIRST COMPARISON ====================
+Policy        | Delivery Order | Urgent E2E (ms) | Urgent Deadline Misses
+--------------+----------------+-----------------+-----------------------
+FIFO          | #1 -> #2 -> #3 |          26.280 | 1
+URGENT-FIRST  | #1 -> #3 -> #2 |          16.358 | 0
+=========================================================================
+
+
+RUN 3
+====================================================================
+Part 3 Communication Experiment | Policy: FIFO | TxDelay=10ms | UrgentDeadline=20.0ms
+Workload: Msg1=ROUTINE@0ms, Msg2=ROUTINE@2ms, Msg3=URGENT@4ms
+====================================================================
+[COMM-GEN ] Msg #1 (ROUTINE) generated at +0.003 ms
+[COMM-GEN ] Msg #2 (ROUTINE) generated at +2.009 ms
+[COMM-GEN ] Msg #3 (URGENT) generated at +4.009 ms
+[COMM-RX  ] Msg #1 (ROUTINE) | Gen=+0.003 ms | TxStart=+0.110 ms | RxDone=+10.222 ms | E2E=10.219 ms
+[COMM-RX  ] Msg #2 (ROUTINE) | Gen=+2.009 ms | TxStart=+10.165 ms | RxDone=+20.275 ms | E2E=18.266 ms
+[COMM-RX  ] Msg #3 (URGENT) | Gen=+4.009 ms | TxStart=+20.218 ms | RxDone=+30.289 ms | E2E=26.280 ms [URGENT DEADLINE MISS >20ms]
+--- FIFO Summary ---
+  Generation Order : #1 (ROUTINE), #2 (ROUTINE), #3 (URGENT)
+  Delivery Order   : #1 (ROUTINE) -> #2 (ROUTINE) -> #3 (URGENT)
+  Urgent Misses    : 1
+--------------------------------------------------------------------
+
+====================================================================
+Part 3 Communication Experiment | Policy: URGENT-FIRST | TxDelay=10ms | UrgentDeadline=20.0ms
+Workload: Msg1=ROUTINE@0ms, Msg2=ROUTINE@2ms, Msg3=URGENT@4ms
+====================================================================
+[COMM-GEN ] Msg #1 (ROUTINE) generated at +0.004 ms
+[COMM-GEN ] Msg #2 (ROUTINE) generated at +2.007 ms
+[COMM-GEN ] Msg #3 (URGENT) generated at +4.007 ms
+[COMM-RX  ] Msg #1 (ROUTINE) | Gen=+0.004 ms | TxStart=+0.111 ms | RxDone=+10.312 ms | E2E=10.308 ms
+[COMM-RX  ] Msg #3 (URGENT) | Gen=+4.007 ms | TxStart=+10.163 ms | RxDone=+20.274 ms | E2E=16.267 ms [URGENT MET <=20ms]
+[COMM-RX  ] Msg #2 (ROUTINE) | Gen=+2.007 ms | TxStart=+20.216 ms | RxDone=+30.287 ms | E2E=28.280 ms
+--- URGENT-FIRST Summary ---
+  Generation Order : #1 (ROUTINE), #2 (ROUTINE), #3 (URGENT)
+  Delivery Order   : #1 (ROUTINE) -> #3 (URGENT) -> #2 (ROUTINE)
+  Urgent Misses    : 0
+--------------------------------------------------------------------
+
+==================== FIFO vs URGENT-FIRST COMPARISON ====================
+Policy        | Delivery Order | Urgent E2E (ms) | Urgent Deadline Misses
+--------------+----------------+-----------------+-----------------------
+FIFO          | #1 -> #2 -> #3 |          26.280 | 1
+URGENT-FIRST  | #1 -> #3 -> #2 |          16.267 | 0
+=========================================================================

@@ -34,7 +34,7 @@ static void waitUntilUs(int64_t targetUs) {
     int64_t nowUs = esp_timer_get_time();
     int64_t remUs = targetUs - nowUs;
     if (remUs <= 0) break;
-    if (remUs >= 2000) {
+    if (remUs >= 1000) {
       vTaskDelay(pdMS_TO_TICKS(1));
     } else {
       delayMicroseconds((uint32_t)remUs);
